@@ -1,0 +1,26 @@
+Healthcare is one of the most important sectors where technology can create a
+significant positive impact. Early disease detection and timely diagnosis can help reduce
+medical risks and improve treatment effectiveness. However, many people do not have
+immediate access to medical professionals for basic health consultation.
+The Health Symptom Analyst project aims to address this issue by creating a system that
+predicts possible diseases based on symptoms entered by users. The system uses
+machine learning techniques to analyse symptoms such as fever, headache, cough,
+fatigue, vomiting, and others to generate predictions.
+The project is implemented as a full-stack application integrating:
+Machine Learning Model
+Flask Backend
+HTML/CSS Frontend
+Real- Time Prediction System
+The system is designed to be simple, user-friendly, and accessible.
+
+
+Many individuals ignore early symptoms due to a lack of awareness or delayed
+access to healthcare professionals. This often results in delayed diagnosis and
+treatment.
+The main problem addressed in this project is:
+"How can machine learning be used to provide quick preliminary disease
+prediction using user symptoms?"
+The project focuses on creating an intelligent prediction system that helps users
+understand possible diseases based on symptom patterns.
+
+

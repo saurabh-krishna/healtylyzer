@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardioSense AI — Heart Disease Risk Predictor</title>
+  <meta name="description" content="AI-powered heart disease risk assessment using machine learning." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=4) }}" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">✚</span>
+        <span class="logo-text">Healthlizer <span class="logo-ai">Clinical</span></span>
+      </div>
+      <div class="header-badge"><span class="badge-dot"></span> System Active</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-tag">Clinical Assessment</div>
+    <h1 class="hero-title">Heart Disease Risk Prediction</h1>
+    <p class="hero-subtitle">Enter patient vitals for an instant AI-powered cardiovascular risk assessment trained on thousands of clinical records.</p>
+    <div class="stats-row">
+      <div class="stat-chip"><strong>94%+</strong> Accuracy</div>
+      <div class="stat-chip"><strong>13</strong> Features Analyzed</div>
+      <div class="stat-chip"><strong>&lt;50ms</strong> Inference</div>
+    </div>
+  </section>
+
+  <main class="main-grid">
+    <section class="form-card" id="form-section">
+      <div class="card-header">
+        <h2>Patient Data Input</h2>
+        <p>Complete all required fields below.</p>
+      </div>
+      <form id="predict-form" novalidate>
+        <div class="form-section-label">Demographics</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="age">Age <span class="unit">(years)</span></label>
+            <input type="number" id="age" name="age" min="18" max="100" placeholder="e.g. 54" required />
+          </div>
+          <div class="form-group">
+            <label for="sex">Sex</label>
+            <select id="sex" name="sex" required>
+              <option value="" disabled selected>Select</option>
+              <option value="1">Male</option>
+              <option value="0">Female</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-section-label">Cardiovascular Indicators</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cp">Chest Pain Type</label>
+            <select id="cp" name="cp" required>
+              <option value="" disabled selected>Select type</option>
+              <option value="0">Typical Angina</option>
+              <option value="1">Atypical Angina</option>
+              <option value="2">Non-Anginal Pain</option>
+              <option value="3">Asymptomatic</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="trestbps">Resting BP <span class="unit">(mmHg)</span></label>
+            <input type="number" id="trestbps" name="trestbps" min="80" max="220" placeholder="e.g. 130" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="chol">Cholesterol <span class="unit">(mg/dL)</span></label>
+            <input type="number" id="chol" name="chol" min="100" max="600" placeholder="e.g. 245" required />
+          </div>
+          <div class="form-group">
+            <label for="thalach">Max Heart Rate <span class="unit">(bpm)</span></label>
+            <input type="number" id="thalach" name="thalach" min="60" max="210" placeholder="e.g. 150" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fbs">Fasting Blood Sugar &gt;120</label>
+            <select id="fbs" name="fbs" required>
+              <option value="" disabled selected>Select</option>
+              <option value="1">Yes</option>
+              <option value="0">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="restecg">Resting ECG</label>
+            <select id="restecg" name="restecg" required>
+              <option value="" disabled selected>Select result</option>
+              <option value="0">Normal</option>
+              <option value="1">ST-T Wave Abnormality</option>
+              <option value="2">Left Ventricular Hypertrophy</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-section-label">Advanced Diagnostics</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="exang">Exercise Induced Angina</label>
+            <select id="exang" name="exang" required>
+              <option value="" disabled selected>Select</option>
+              <option value="1">Yes</option>
+              <option value="0">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="oldpeak">ST Depression <span class="unit">(oldpeak)</span></label>
+            <input type="number" id="oldpeak" name="oldpeak" min="0" max="10" step="0.1" placeholder="e.g. 1.5" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="slope">ST Slope</label>
+            <select id="slope" name="slope" required>
+              <option value="" disabled selected>Select</option>
+              <option value="0">Upsloping</option>
+              <option value="1">Flat</option>
+              <option value="2">Downsloping</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ca">Major Vessels (0–4)</label>
+            <input type="number" id="ca" name="ca" min="0" max="4" placeholder="e.g. 0" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group full-width">
+            <label for="thal">Thalassemia</label>
+            <select id="thal" name="thal" required>
+              <option value="" disabled selected>Select type</option>
+              <option value="1">Fixed Defect</option>
+              <option value="2">Normal</option>
+              <option value="3">Reversible Defect</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="predict-btn" class="btn btn-primary">
+            <span class="btn-text">Analyze Risk</span>
+            <span class="btn-spinner hidden" id="btn-spinner">⟳</span>
+          </button>
+          <button type="button" id="fill-sample-btn" class="btn btn-ghost">Load Sample Data</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="results-panel" id="results-panel">
+      <div class="idle-state" id="idle-state">
+        <h3>Awaiting Data</h3>
+        <p>Complete the patient data input form and initiate analysis to generate a risk prediction.</p>
+      </div>
+      
+      <div class="result-state hidden" id="result-state">
+        <div class="gauge-container">
+          <div class="gauge-ring" id="gauge-ring">
+            <svg class="gauge-svg" viewBox="0 0 120 120">
+              <circle class="gauge-bg"   cx="60" cy="60" r="50" />
+              <circle class="gauge-fill" cx="60" cy="60" r="50" id="gauge-fill" />
+            </svg>
+            <div class="gauge-inner">
+              <div class="gauge-icon"    id="gauge-icon"></div>
+              <div class="gauge-percent" id="gauge-percent">0%</div>
+              <div class="gauge-label">Disease Risk</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="risk-badge" id="risk-badge">
+          <span id="risk-icon-badge"></span>
+          <span id="risk-label-text"></span>
+        </div>
+        
+        <div class="recommendation-card" id="recommendation-card">
+          <div class="rec-title">Recommendation</div>
+          <div class="rec-body" id="rec-body"></div>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-title">Key Risk Drivers</div>
+          <div class="feature-list" id="feature-list"></div>
+        </div>
+        
+        <p class="disclaimer">For informational purposes only. Not a substitute for professional medical advice.</p>
+      </div>
+      
+      <div class="error-state hidden" id="error-state">
+        <h3>Analysis Failed</h3>
+        <p id="error-msg">An unexpected error occurred during inference.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <p>CardioSense AI — Healthcare Platform v1.0</p>
+    <p class="footer-sub">Powered by Python, scikit-learn, and Flask.</p>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="{{ url_for('static', filename='script.js', v=5) }}"></script>
+</body>
+</html>
